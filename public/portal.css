@@ -260,6 +260,7 @@ svg{display:block}
 .istr .lbl{font-family:var(--light);font-size:8.5px;letter-spacing:2px;text-transform:uppercase;
   color:var(--greige);display:flex;align-items:center;gap:6px;margin-bottom:7px}
 .istr .lbl .ic{width:13px;height:13px}
+.istr a{color:#2f5d8f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .reply,.mynote{border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13px;line-height:1.5;
   white-space:pre-wrap;color:var(--ink)}
 .reply{background:#edf4ef;border-left:2px solid var(--p-l)}

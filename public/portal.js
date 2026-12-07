@@ -90,6 +90,15 @@ function mondayOf(s){ const d=parseISO(s); const w=(d.getDay()+6)%7; d.setDate(d
 function dLong(s){ const d=parseISO(s); return DOW[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]; }
 function dShort(s){ const d=parseISO(s); return d.getDate()+' '+MESI3[d.getMonth()]; }
 function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+// Come esc, ma gli indirizzi http(s) diventano link da toccare (video, guide nelle istruzioni).
+// La punteggiatura in coda ("...vedi qui: https://x.it.") resta fuori dal link.
+function escLink(s){
+  return (s||'').split(/(https?:\/\/[^\s<>"]+)/g).map((p,i)=>{
+    if(!(i%2)) return esc(p);
+    const url=p.replace(/[.,;:!?)\]]+$/,'');
+    return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>${esc(p.slice(url.length))}`;
+  }).join('');
+}
 
 const CACHE_KEY='tcs_portal_'+TOKEN;
 function saveCache(){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); }catch(_){} }
@@ -1568,7 +1577,7 @@ function iCard(x,kind,dentro,segnaRitardo){
   const wantFoto=vuoleFoto(x), aspetta=attendeFoto(x);
   const body = open ? `<div class="ibody">
       ${istr?`<div class="istr ${nuove?'nuova':''}"><span class="lbl">${ic('info')}${
-        nuove?'Istruzioni aggiornate dall\'ufficio':'Istruzioni operatore'}</span>${esc(istr)}</div>`:''}
+        nuove?'Istruzioni aggiornate dall\'ufficio':'Istruzioni operatore'}</span>${escLink(istr)}</div>`:''}
       ${allegatiBlock(key)}
       <div class="actions">
         ${aspetta&&!conf
