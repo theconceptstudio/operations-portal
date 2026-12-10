@@ -236,13 +236,21 @@ function navHtml(cls){
                       : `<nav class="bnav" aria-label="Sezioni">${btn}</nav>`;
 }
 
+/* La riga dei filtri dei rifornimenti scorre di lato: ridisegnando tornava all'inizio
+   (scatto visibile a ogni tocco). Ricordiamo dov'era e la rimettiamo li'. */
+let FASI_X=0;
 function render(){
   const yPrima=window.scrollY;
+  const fasiPrima=document.querySelector('.rifhchips.fasi');
+  if(fasiPrima) FASI_X=fasiPrima.scrollLeft;
+  if(VAI_SU) FASI_X=0;
   const view = TAB==='dafare'?viewDaFare() : TAB==='pulizie'?viewPulizie() : viewRifornimenti();
   document.getElementById('app').innerHTML=
     sheetFoto()+
     navHtml('tabs')+
     `<div class="content">${view}</div>`+navHtml('bnav');
+  const fasiDopo=document.querySelector('.rifhchips.fasi');
+  if(fasiDopo && FASI_X) fasiDopo.scrollLeft=FASI_X;
   if(TAB==='rifornimenti' && RIF_VIEW==='catalogo' && RIF_APT && RIF_Q) rifApplyFilter();
   if(TAB==='rifornimenti' && RIF_VIEW==='catalogo' && !RIF_APT && RIF_APTQ) rifAptApplyFilter();
   if(TAB==='rifornimenti' && RIF_VIEW==='storico' && RIF_HQ) histApplyFilter();
